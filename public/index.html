@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wi-Fi Drop — Local File Transfer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="pin-gate" class="pin-gate hidden">
+      <div class="pin-card">
+        <div class="logo-badge">Wi-Fi Drop</div>
+        <h1>Enter Pairing PIN</h1>
+        <p class="muted">Enter the PIN shown in the terminal, or scan the QR code to connect automatically.</p>
+        <form id="pin-form" class="pin-form">
+          <input
+            id="pin-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            placeholder="PIN"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </form>
+        <p id="pin-error" class="error-text hidden"></p>
+      </div>
+    </div>
+
+    <div id="app" class="app hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="logo-badge">Wi-Fi Drop</div>
+          <div class="folder-pill" id="folder-name" title="Shared folder">shared</div>
+          <span class="status-dot" id="sse-status" title="Live sync status"></span>
+        </div>
+        <button id="qr-open-btn" class="btn btn-secondary" type="button">Connect Phone (QR)</button>
+      </header>
+
+      <main class="grid">
+        <section class="card upload-card">
+          <div class="card-header">
+            <h2>Send Files</h2>
+            <span class="muted small">Streamed directly over Wi-Fi</span>
+          </div>
+
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop files or click to select">
+            <div class="drop-icon">↑</div>
+            <p class="drop-title">Drop files here or tap to browse</p>
+            <p class="muted small">Supports multiple files &amp; large videos</p>
+            <input id="file-input" type="file" multiple hidden />
+          </div>
+
+          <div id="upload-queue" class="upload-queue"></div>
+        </section>
+
+        <section class="card notes-card">
+          <div class="card-header">
+            <h2>Quick Text &amp; Links</h2>
+            <span class="muted small">Synced live across devices</span>
+          </div>
+          <form id="note-form" class="note-form">
+            <textarea
+              id="note-input"
+              rows="2"
+              placeholder="Paste a link, code, or note to share..."
+            ></textarea>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+          <div id="notes-list" class="notes-list"></div>
+        </section>
+
+        <section class="card files-card">
+          <div class="card-header files-header">
+            <div>
+              <h2>Shared Files</h2>
+              <span id="files-summary" class="muted small">0 files</span>
+            </div>
+            <div class="files-actions">
+              <input id="file-search" type="search" placeholder="Filter files..." aria-label="Filter files" />
+              <button id="refresh-btn" class="btn btn-secondary" type="button">Refresh</button>
+            </div>
+          </div>
+          <div id="files-list" class="files-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="qr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+      <div class="modal-backdrop" id="qr-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="qr-modal-title">Scan to Connect</h3>
+          <button id="qr-close-btn" class="btn btn-ghost" type="button" aria-label="Close">✕</button>
+        </div>
+        <p class="muted small">Point your phone's camera at this QR code while on the same Wi-Fi network.</p>
+        <div id="qr-svg-wrap" class="qr-svg-wrap"></div>
+        <div class="url-copy-row">
+          <input id="connect-url-input" type="text" readonly />
+          <button id="copy-url-btn" class="btn btn-primary" type="button">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
