@@ -34,21 +34,31 @@
           <div class="folder-pill" id="folder-name" title="Shared folder">shared</div>
           <span class="status-dot" id="sse-status" title="Live sync status"></span>
         </div>
-        <button id="qr-open-btn" class="btn btn-secondary" type="button">Connect Phone (QR)</button>
+        <div class="topbar-actions">
+          <button id="sound-toggle-btn" class="btn btn-secondary" type="button" title="Toggle upload chime">
+            Sound: On
+          </button>
+          <button id="qr-open-btn" class="btn btn-secondary" type="button">Connect Phone (QR)</button>
+        </div>
       </header>
 
       <main class="grid">
-        <section class="card upload-card">
+        <section id="upload-card" class="card upload-card">
           <div class="card-header">
-            <h2>Send Files</h2>
+            <h2>Send Files or Folders</h2>
             <span class="muted small">Streamed directly over Wi-Fi</span>
           </div>
 
           <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop files or click to select">
             <div class="drop-icon">↑</div>
-            <p class="drop-title">Drop files here or tap to browse</p>
-            <p class="muted small">Supports multiple files &amp; large videos</p>
+            <p class="drop-title">Drop files or folders here</p>
+            <p class="muted small">Supports multiple files, folders &amp; large videos</p>
+            <div class="drop-buttons">
+              <button id="pick-files-btn" type="button" class="btn btn-primary">Choose Files</button>
+              <button id="pick-folder-btn" type="button" class="btn btn-secondary">Choose Folder</button>
+            </div>
             <input id="file-input" type="file" multiple hidden />
+            <input id="folder-input" type="file" webkitdirectory directory multiple hidden />
           </div>
 
           <div id="upload-queue" class="upload-queue"></div>
@@ -74,10 +84,12 @@
           <div class="card-header files-header">
             <div>
               <h2>Shared Files</h2>
+              <div id="breadcrumbs" class="breadcrumbs"></div>
               <span id="files-summary" class="muted small">0 files</span>
             </div>
             <div class="files-actions">
               <input id="file-search" type="search" placeholder="Filter files..." aria-label="Filter files" />
+              <button id="download-zip-btn" class="btn btn-primary" type="button">Download All (ZIP)</button>
               <button id="refresh-btn" class="btn btn-secondary" type="button">Refresh</button>
             </div>
           </div>
@@ -99,6 +111,21 @@
           <input id="connect-url-input" type="text" readonly />
           <button id="copy-url-btn" class="btn btn-primary" type="button">Copy</button>
         </div>
+        <div id="alt-urls" class="alt-urls"></div>
+      </div>
+    </div>
+
+    <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="modal-backdrop" id="lightbox-backdrop"></div>
+      <div class="modal-card lightbox-card">
+        <div class="modal-header">
+          <h3 id="lightbox-title" class="lightbox-title">Preview</h3>
+          <div class="lightbox-header-actions">
+            <a id="lightbox-download" class="btn btn-primary" href="#" download>Download</a>
+            <button id="lightbox-close-btn" class="btn btn-ghost" type="button" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div id="lightbox-body" class="lightbox-body"></div>
       </div>
     </div>
 

@@ -22,6 +22,31 @@ export function resolveSafePath(baseDir, requestedPath) {
 }
 
 /**
+ * Resolves a relative directory path inside baseDir (allowing "" or "." for baseDir itself).
+ * Returns null if the path attempts directory traversal.
+ */
+export function resolveSafeDir(baseDir, requestedDir = '') {
+  const resolvedBase = path.resolve(baseDir);
+  if (!requestedDir || requestedDir === '.' || requestedDir === '/') {
+    return resolvedBase;
+  }
+  return resolveSafePath(resolvedBase, requestedDir);
+}
+
+/**
+ * Sanitizes a relative subdirectory path (e.g. from folder drag-and-drop).
+ * Returns an array of safe path segments.
+ */
+export function sanitizeSubdirSegments(rawSubdir) {
+  if (!rawSubdir || typeof rawSubdir !== 'string') return [];
+  return rawSubdir
+    .replaceAll('\\', '/')
+    .split('/')
+    .map((seg) => sanitizeFilename(seg))
+    .filter((seg) => seg && seg !== 'file' && seg !== '.' && seg !== '..');
+}
+
+/**
  * Sanitizes an uploaded filename to prevent path traversal and invalid OS characters.
  */
 export function sanitizeFilename(rawName) {
